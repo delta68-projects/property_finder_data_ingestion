@@ -1,5 +1,10 @@
 from dagster import Definitions, EnvVar
 
+from property_finder_ingestion.assets.checks import (
+    freshness_sla,
+    numeric_sanity,
+    required_fields_present,
+)
 from property_finder_ingestion.assets import (
     ensure_storage_schema,
     listing_price_history,
@@ -19,5 +24,6 @@ defs = Definitions(
         listings_canonical,
         listing_price_history,
     ],
+    asset_checks=[required_fields_present, numeric_sanity, freshness_sla],
     resources={"postgres": PostgresResource(database_url=EnvVar("DATABASE_URL"))},
 )
