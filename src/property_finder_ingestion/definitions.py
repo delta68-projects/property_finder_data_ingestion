@@ -2,6 +2,8 @@ from dagster import Definitions, EnvVar
 
 from property_finder_ingestion.assets import (
     ensure_storage_schema,
+    listing_price_history,
+    listings_canonical,
     realtor_raw_listings,
     redfin_raw_listings,
     zillow_raw_listings,
@@ -14,6 +16,8 @@ defs = Definitions(
         zillow_raw_listings,
         redfin_raw_listings,
         realtor_raw_listings,
+        listings_canonical,
+        listing_price_history,
     ],
     resources={"postgres": PostgresResource(database_url=EnvVar("DATABASE_URL"))},
 )
