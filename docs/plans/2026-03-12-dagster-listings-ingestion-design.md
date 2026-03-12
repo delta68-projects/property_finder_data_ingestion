@@ -167,3 +167,8 @@ Test categories:
 - Canonical fields required by business model are available in `silver.listings`.
 - Asset checks pass or fail with clear operational visibility.
 - Pipeline retries are safe and idempotent.
+
+## 12. Verification Status
+
+- Verified on branch `feat/dagster-listings-ingestion` with full test suite passing.
+- Verified local Dagster materialization for core assets against temporary PostgreSQL.
