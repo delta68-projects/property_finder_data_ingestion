@@ -9,6 +9,8 @@ description = "Dagster ingestion pipeline for property listings"
 requires-python = ">=3.11"
 dependencies = [
   "dagster>=1.7.0",
+  "sqlalchemy>=2.0.0",
+  "psycopg[binary]>=3.2.0",
 ]
 
 [project.optional-dependencies]
