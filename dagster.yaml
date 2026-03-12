@@ -1,0 +1,6 @@
+telemetry:
+  enabled: false
+
+python_logs:
+  managed_python_loggers:
+    - property_finder_ingestion

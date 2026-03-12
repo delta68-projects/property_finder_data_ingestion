@@ -13,7 +13,9 @@ from property_finder_ingestion.assets import (
     redfin_raw_listings,
     zillow_raw_listings,
 )
+from property_finder_ingestion.jobs import listings_ingestion_job
 from property_finder_ingestion.resources.postgres import PostgresResource
+from property_finder_ingestion.schedules import listings_ingestion_every_5_min
 
 defs = Definitions(
     assets=[
@@ -25,5 +27,7 @@ defs = Definitions(
         listing_price_history,
     ],
     asset_checks=[required_fields_present, numeric_sanity, freshness_sla],
+    jobs=[listings_ingestion_job],
+    schedules=[listings_ingestion_every_5_min],
     resources={"postgres": PostgresResource(database_url=EnvVar("DATABASE_URL"))},
 )
